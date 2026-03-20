@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="card shadow p-4">
+
+    <h4>Total Students: {{ total }}</h4>
+
+    <hr>
+
+    <div class="mt-3">
+        <a href="/add" class="btn btn-success me-2">
+            ➕ Add Student
+        </a>
+
+        <a href="/view" class="btn btn-primary me-2">
+            📋 View Students
+        </a>
+
+        <a href="/logout" class="btn btn-danger">
+            🚪 Logout
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

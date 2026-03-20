@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Edit Profile</h2>
+
+<form method="POST" enctype="multipart/form-data" class="card p-4 shadow">
+
+    <!-- Full Name -->
+    <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text"
+               name="full_name"
+               value="{{ user[0] }}"
+               class="form-control"
+               required>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email"
+               name="email"
+               value="{{ user[1] }}"
+               class="form-control"
+               required>
+    </div>
+
+    <!-- Phone -->
+    <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <input type="text"
+               name="phone"
+               value="{{ user[2] }}"
+               class="form-control"
+               required>
+    </div>
+
+    <!-- Current Profile Picture -->
+    {% if user[3] %}
+    <div class="mb-3 text-center">
+        <label class="form-label d-block">Current Profile Picture</label>
+
+        <img src="{{ url_for('static', filename='uploads/' + user[3]) }}"
+             width="120"
+             height="120"
+             style="object-fit:cover;"
+             class="rounded-circle shadow">
+    </div>
+    {% endif %}
+
+    <!-- Upload New Profile Picture -->
+    <div class="mb-3">
+        <label class="form-label">Upload New Profile Picture</label>
+        <input type="file"
+               name="profile_pic"
+               accept="image/*"
+               class="form-control">
+
+        <small class="text-muted">
+            Only PNG, JPG, JPEG allowed
+        </small>
+    </div>
+
+    <!-- Buttons -->
+    <div class="mt-3 d-flex gap-3">
+        <button type="submit" class="btn btn-success">
+            Save Changes
+        </button>
+
+        <a href="/profile" class="btn btn-secondary">
+            Cancel
+        </a>
+    </div>
+
+</form>
+
+{% endblock %}
